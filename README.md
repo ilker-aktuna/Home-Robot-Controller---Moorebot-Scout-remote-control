@@ -15,7 +15,7 @@ No account, no cloud, no server, no extra hardware. Your phone talks directly to
 | iOS | 🚧 Coming soon... |
 
 <!-- SCREENSHOT PLACEHOLDER 1: main screen (camera + joysticks) -->
-![Main screen](docs/images/screenshot-main.png)
+![Main screen](assets/screenshot-main.png)
 
 ---
 
