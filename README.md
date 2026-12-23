@@ -63,7 +63,7 @@ That is also why remote access is built on **things you already control** (a VPN
 - 🌐 **10 languages:** English, Türkçe, Deutsch, Español, Français, Italiano, 日本語, 한국어, Русский, 中文
 
 <!-- SCREENSHOT PLACEHOLDER 2: connection screen (Home Wi-Fi / Robot Wi-Fi / Remote) -->
-![Connection modes](docs/images/screenshot-connect.png)
+![Connection modes](assets/screenshot-connect.png)
 
 ## Requirements
 
@@ -77,8 +77,6 @@ That is also why remote access is built on **things you already control** (a VPN
 ### Android
 
 - **Google Play:** *link coming soon*
-- **Manual (APK):** download the latest `.apk` from the [Releases](../../releases) page and install it. You may need to allow "Install unknown apps" for your browser or file manager.
-- **Build from source:** open the project in Android Studio and run the `app` module. *(Build notes: to be filled in. The project uses a pure-Java ROS 1 client, no ROS installation is needed on the phone.)*
 
 ### iOS
 
@@ -108,7 +106,7 @@ The robot can create its own Wi-Fi network. Use this when it has never been set 
 3. Enter the robot's hotspot password (default: `r0123456`) and tap **Connect**. The app joins the robot's network and finds the robot (the robot's address in hotspot mode is `10.42.0.1`).
 
 <!-- SCREENSHOT PLACEHOLDER 3: Robot Wi-Fi mode screen -->
-![Robot Wi-Fi mode](docs/images/screenshot-robot-wifi.png)
+![Robot Wi-Fi mode](assets/screenshot-robot-wifi.png)
 
 ### Step 3: Put the robot on your home Wi-Fi
 
@@ -138,7 +136,7 @@ See the next sections: use a **VPN** if your router supports it, or the app's **
 | Menu | Robot, Wi-Fi settings, About & contact, Log |
 
 <!-- SCREENSHOT PLACEHOLDER 4: dock button / battery / camera settings -->
-![Controls](docs/images/screenshot-controls.png)
+![Controls](assets/screenshot-controls.png)
 
 Tips:
 
