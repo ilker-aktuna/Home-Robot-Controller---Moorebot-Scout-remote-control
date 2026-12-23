@@ -1,5 +1,9 @@
 # Home Robot Controller – Moorebot Scout remote control
 
+<p align="center">
+  <img src="assets/icon.png" alt="Proje Logosu" width="120" />
+</p>
+
 **Local, cloud-free control for your Moorebot Scout home robot.**
 No account, no cloud, no server, no extra hardware. Your phone talks directly to the robot.
 
