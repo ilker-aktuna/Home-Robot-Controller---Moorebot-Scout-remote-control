@@ -113,7 +113,9 @@ Once connected (by hotspot), you can teach the robot your home network so that f
 3. Apply. The robot switches to your home Wi-Fi.
 4. Reconnect your phone to your home Wi-Fi and use **Home Wi-Fi** mode (Step 1).
 
-> You can also change the robot's own hotspot name and password on the same screen. Do this, the default password is public knowledge.
+> You can also change the robot's own hotspot password on the same screen. Do this, the default password is public knowledge. We don't recommend changing the robot's hotspot name.
+
+<p><b>Wifi Settings</b><br><img src="assets/screenshot-settings-wifi.png" alt="Controls" width="300"></p>
 
 ### Step 4 (optional): Control the robot from outside your home
 
