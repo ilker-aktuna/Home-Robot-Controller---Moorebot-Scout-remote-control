@@ -14,8 +14,7 @@ No account, no cloud, no server, no extra hardware. Your phone talks directly to
 | Android | ✅ Available (Google Play link: *coming soon*) |
 | iOS | 🚧 Coming soon... |
 
-<!-- SCREENSHOT PLACEHOLDER 1: main screen (camera + joysticks) -->
-![Main screen](assets/screenshot-main.png)
+<img src="assets/screenshot-main.png" alt="Main screen" width="400">
 
 ---
 
