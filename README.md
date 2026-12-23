@@ -131,8 +131,9 @@ See the next sections: use a **VPN** if your router supports it, or the app's **
 | Camera card | Night vision Auto/Day/Night, brightness |
 | Menu | Robot, Wi-Fi settings, About & contact, Log |
 
-<!-- SCREENSHOT PLACEHOLDER 4: dock button / battery / camera settings -->
-![Controls](assets/screenshot-controls.png)
+<img src="assets/screenshot-controls.png" alt="Controls" width="400">
+<img src="assets/screenshot-settings-audio.png" alt="Audio Settings" width="400">
+<img src="assets/screenshot-settings-camera.png" alt="Camera Settings" width="400">
 
 Tips:
 
@@ -173,8 +174,7 @@ You need to do these once, on your home network (steps are generic; menus differ
 
 On the first connection the app remembers the robot's SSH **host key**. If it ever changes, the app refuses and warns you (it could be a different device, or an attack).
 
-<!-- SCREENSHOT PLACEHOLDER 5: Remote mode screen -->
-![Remote mode](docs/images/screenshot-remote.png)
+<img src="assets/screenshot-remote.png" alt="Remote Connect" width="400">
 
 Remote mode works best with a smaller camera resolution (for example 640x360).
 
