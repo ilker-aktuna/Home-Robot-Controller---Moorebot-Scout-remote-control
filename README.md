@@ -131,10 +131,23 @@ See the next sections: use a **VPN** if your router supports it, or the app's **
 | Camera card | Night vision Auto/Day/Night, brightness |
 | Menu | Robot, Wi-Fi settings, About & contact, Log |
 
-<p><b>Main Controls</b><br><img src="assets/screenshot-controls.png" alt="Controls" width="400"></p>
-<p><b>Audio Settings</b><br><img src="assets/screenshot-settings-audio.png" alt="Audio Settings" width="400"></p>
-<p><b>Camera Settings</b><br><img src="assets/screenshot-settings-camera.png" alt="Camera Settings" width="400"></p>
-<p><b>Landscape Control</b><br><img src="assets/screenshot-landscape.png" alt="Controls" width="400"></p>
+<table border=0><tr>
+  <td>
+    <p><b>Main Controls</b><br><img src="assets/screenshot-controls.png" alt="Controls" width="300"></p>
+  </td>
+  <td>
+    <p><b>Audio Settings</b><br><img src="assets/screenshot-settings-audio.png" alt="Audio Settings" width="300"></p>
+  </td>
+  <td>
+    <p><b>Camera Settings</b><br><img src="assets/screenshot-settings-camera.png" alt="Camera Settings" width="300"></p>
+  </td>
+</tr>
+<tr>
+  <td colspan=3>
+    <p><b>Landscape Control</b><br><img src="assets/screenshot-landscape.png" alt="Controls" width="900"></p>
+  </td>
+</tr>
+</table>
 
 Tips:
 
