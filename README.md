@@ -61,7 +61,7 @@ That is also why remote access is built on **things you already control** (a VPN
 - 📝 **Log screen** for troubleshooting, and a contact form
 - 🌐 **10 languages:** English, Türkçe, Deutsch, Español, Français, Italiano, 日本語, 한국어, Русский, 中文
 
-<img src="assets/screenshot-connect.png" alt="Main screen" width="400">
+<img src="assets/screenshot-connect.png" alt="Connect Modes" width="400">
 
 ## Requirements
 
@@ -103,7 +103,7 @@ The robot can create its own Wi-Fi network. Use this when it has never been set 
 2. In the app choose **Robot Wi-Fi**.
 3. Enter the robot's hotspot password (default: `r0123456`) and tap **Connect**. The app joins the robot's network and finds the robot (the robot's address in hotspot mode is `10.42.0.1`).
 
-<img src="assets/screenshot-robot-wifi.png" alt="Main screen" width="400">
+<img src="assets/screenshot-robot-wifi.png" alt="Robot Wifi mode" width="400">
 
 ### Step 3: Put the robot on your home Wi-Fi
 
