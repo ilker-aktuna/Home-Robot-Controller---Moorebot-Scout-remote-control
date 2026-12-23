@@ -30,7 +30,6 @@ No account, no cloud, no server, no extra hardware. Your phone talks directly to
 8. [Troubleshooting](#troubleshooting)
 9. [Privacy](#privacy)
 10. [Roadmap](#roadmap)
-11. [Contributing, feedback and license](#contributing-feedback-and-license)
 
 ---
 
@@ -145,7 +144,7 @@ Tips:
 
 By default the robot can only be reached from your local network. To use it away from home you need a path from the internet to your home network. We deliberately do **not** run a relay server (that would bring back the cloud dependency), so you choose one of the following. **Option A is preferred** when you can use it.
 
-> ⚠️ Never expose the robot or your home network to the internet without protection. Change the robot's default SSH password first (see [Securing the robot](#securing-the-robot-ssh-password)).
+> ⚠️ We don't recommend exposing the robot or your home network to the internet without protection. It is recommended to change the robot's default SSH password first (see [Securing the robot](#securing-the-robot-ssh-password)). 
 
 ### Option A: VPN on your router (recommended)
 
@@ -157,9 +156,9 @@ If your router supports a VPN server (WireGuard, OpenVPN, or the vendor's own, e
 
 That's all. The app does not know or care that you are away.
 
-### Option B: No VPN support? Use the app's Remote mode (SSH tunnel)
+### Option B: No VPN support? Use the app's Remote mode (tunnel to robot)
 
-The robot accepts SSH connections. The app opens an encrypted SSH tunnel to the robot and carries all robot traffic inside it, so only one port needs to be reachable from outside.
+Our app establishes an encrypted tunnel to the robot and carries all robot traffic inside it, so only one port needs to be reachable from outside.
 
 You need to do these once, on your home network (steps are generic; menus differ by router brand):
 
@@ -212,8 +211,3 @@ Remote mode works best with a smaller camera resolution (for example 640x360).
 - [ ] Map / patrol features
 - [ ] More efficient video (H.264)
 
-## Contributing, feedback and license
-
-Issues and pull requests are welcome. Please include the app **Log** with bug reports.
-
-License: *to be decided.*
