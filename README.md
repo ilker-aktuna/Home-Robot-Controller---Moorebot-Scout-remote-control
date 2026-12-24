@@ -108,7 +108,7 @@ The robot can create its own Wi-Fi network. Use this when it has never been set 
 
 Once connected (by hotspot), you can teach the robot your home network so that from now on Step 1 works.
 
-1. Open the menu and choose **Wi-Fi settings**.
+1. Open the menu and choose **Robot settings**.
 2. In **Home Wi-Fi the robot should join**, enter your network name and password.
 3. Apply. The robot switches to your home Wi-Fi.
 4. Reconnect your phone to your home Wi-Fi and use **Home Wi-Fi** mode (Step 1).
@@ -131,7 +131,7 @@ See the next sections: use a **VPN** if your router supports it, or the app's **
 | Battery bar | Charge level (red below 30 %), bolt icon while charging |
 | Audio card | Microphone/speaker on or off, volumes |
 | Camera card | Night vision Auto/Day/Night, brightness |
-| Menu | Robot, Wi-Fi settings, About & contact, Log |
+| Menu | Robot, Robot settings (Wi-Fi and SSH password), About & contact, Log |
 
 <table border=0><tr>
   <td>
@@ -154,7 +154,7 @@ See the next sections: use a **VPN** if your router supports it, or the app's **
 Tips:
 
 - **Slow video?** Choose a smaller resolution before connecting. The choice is stored separately for Home Wi-Fi, Robot Wi-Fi and Remote.
-- **Wi-Fi settings** are only available while connected to the robot.
+- **Robot settings** (Wi-Fi and SSH password) are only available while connected to the robot.
 - **Log** shows what the app is doing; attach it when you report a problem.
 
 ## Remote access from outside your home (optional)
@@ -196,15 +196,27 @@ Remote mode works best with a smaller camera resolution (for example 640x360).
 
 ### Securing the robot (SSH password)
 
-<!-- TODO: to be written. Method for changing the robot's SSH password is still being decided. Recommend changing it before enabling any remote access. -->
+Remote mode logs in to the robot's SSH account (user `linaro`). When a port is forwarded, **this password is the only thing protecting your robot**, so change it before you open anything on your router.
 
-*Coming soon.*
+1. Connect to the robot (any connection type, a local one is fine).
+2. Open the menu, choose **Robot settings** and scroll down to **Robot SSH password**.
+3. Enter the current password, the new password twice, and tap **Change password**.
+
+What to know:
+
+- Use 8 to 64 characters: letters, digits and common symbols (no accents, emoji or line breaks).
+- The app checks the new password with a fresh login. If that fails, it puts the old password back.
+- If you use Remote mode, the app saves the new password for it automatically.
+- Write the new password down. The app cannot reset it if you forget it. Before the change starts, the app shows the new password in clear text and asks you to confirm that you wrote it down.
+- The app keeps the last password it set (stored encrypted on your phone) and shows it in the same card, so you can look it up later.
+- If a change stops halfway and the result is unclear, the card shows both the old and the new password, because the robot may accept either. The steps that were tried are written to the Log screen.
+- If your robot does not allow the change, the app tells you and changes nothing. In that case prefer a VPN over port forwarding.
 
 ## Troubleshooting
 
 - **"Robot not found":** make sure the phone and robot are on the same network; try typing the robot IP; check that router "client isolation" is off.
 - **Connected but no picture:** lower the resolution and reconnect.
-- **Wi-Fi settings are empty:** connect to the robot first.
+- **Robot settings are empty:** connect to the robot first.
 - **Remote: host key warning:** the robot's identity changed. Only accept if you know why (for example, you reset the robot).
 - **Remote: cannot connect:** check the DNS name, the port-forward, and that your provider gives you a public IP.
 - Always check the **Log** screen, and include it when you [open an issue](../../issues).
@@ -223,7 +235,7 @@ Remote mode works best with a smaller camera resolution (for example 640x360).
 - [x] Battery, docking, night vision, brightness
 - [ ] Google Play release
 - [ ] iOS app (coming soon...)
-- [ ] SSH password change from the app
+- [x] SSH password change from the app
 - [ ] Map / patrol features
 - [ ] More efficient video (H.264)
 
