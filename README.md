@@ -49,14 +49,19 @@ That is also why remote access is built on **things you already control** (a VPN
 
 - 🎮 **Driving** with on-screen joysticks, portrait and landscape layouts
 - 📷 **Live camera** with selectable resolution, remembered separately for each connection type (so a slow remote link can use a smaller picture)
+- 🎞️ **Efficient H.264 video** (hardware decoded, smoother and lighter on the network); classic JPEG video stays available as an option in the camera settings
 - 🔊 **Two-way audio:** listen through the robot's microphone, talk through its speaker, with volume controls
 - 🔋 **Battery level** and charging indicator
-- 🏠 **One-tap docking:** the robot searches for its charging station and docks itself; the button changes colour and pulses when the station is found; tap again to cancel
+- 🏠 **One-tap docking:** the robot searches for its charging station and docks itself; the button changes colour and pulses when the station is found; tap again to cancel (the same button also stops a path run, and it shows a red ring while the robot is busy)
+- 👤🐶🐱 **Person, dog and cat detection:** the robot's own detector is used; the app tells you what was seen (one short message at most every 5 seconds). A separate **follow** switch lets the robot follow the person, dog or cat it sees, and stops by itself at close range
+- 🗺️ **Path management:** record a route by driving it, save it under a name, replay it later, delete it, or send the robot back to where the recording started. "Return to start and save" stores the way out and back as one path. A small **mini map** draws the route while you record or replay (stored paths show the whole route as a fainter line)
+- 🔔 **Runs in the background when needed:** the connection stays up when the app goes to the background or the screen turns off, with a notification you can tap to come straight back (and a Stop button). If you close the app while the robot is following a path or going home, the connection stays until it is done, then closes by itself
 - 🌙 **Night vision:** Auto / Day / Night
 - 💡 **Camera brightness:** robot-side and phone-side
 - 🔎 **Automatic robot discovery** on the local network
 - 📶 **Robot Wi-Fi setup** from the app: switch between the robot's own hotspot and your home Wi-Fi
 - 🌍 **Remote mode** through an SSH tunnel (host key pinned on first connection)
+- 🔐 **SSH password change from the app**, also for robots whose password file is locked (see [Securing the robot](#securing-the-robot-ssh-password))
 - 📝 **Log screen** for troubleshooting, and a contact form
 - 🌐 **10 languages:** English, Türkçe, Deutsch, Español, Français, Italiano, 日本語, 한국어, Русский, 中文
 
@@ -68,6 +73,7 @@ That is also why remote access is built on **things you already control** (a VPN
 - An Android phone (version requirement: *to be filled in*)
 - For **Home Wi-Fi** mode: the phone and the robot on the same Wi-Fi network (make sure your router lets devices on the network talk to each other, i.e. "client/AP isolation" is off)
 - For **Remote** mode: see [Remote access](#remote-access-from-outside-your-home-optional)
+- Android 13 and newer asks once for permission to show notifications; allow it to see the background-running notification (the app works without it, you just do not see the notice)
 
 ## Installation
 
@@ -127,10 +133,14 @@ See the next sections: use a **VPN** if your router supports it, or the app's **
 |---|---|
 | Joysticks | Drive the robot (forward/back, turn) |
 | Camera | Live view; resolution selector in the connection panel |
-| Dock button | Sends the robot to its charging station; tap again to cancel |
+| Dock button | Sends the robot to its charging station; tap again to cancel. It also stops a running path, and shows a red ring while the robot is busy |
+| Detect button | Switches person / dog / cat detection on or off (shows a short message when something is seen) |
+| Follow button | Lets the robot follow the person, dog or cat it sees (turns detection on; moving the sticks turns following off) |
+| Path button | Opens path management: record, save, replay, delete, return to start |
+| Mini map | Appears while a path is recorded or replayed: white line = route driven, ring = start, dot = robot |
 | Battery bar | Charge level (red below 30 %), bolt icon while charging |
 | Audio card | Microphone/speaker on or off, volumes |
-| Camera card | Night vision Auto/Day/Night, brightness |
+| Camera card | Video format (H.264 or JPEG), night vision Auto/Day/Night, brightness |
 | Menu | Robot, Robot settings (Wi-Fi and SSH password), About & contact, Log |
 
 <table border=0><tr>
@@ -153,9 +163,22 @@ See the next sections: use a **VPN** if your router supports it, or the app's **
 
 Tips:
 
-- **Slow video?** Choose a smaller resolution before connecting. The choice is stored separately for Home Wi-Fi, Robot Wi-Fi and Remote.
+- **Slow video?** Choose a smaller resolution before connecting. The choice is stored separately for Home Wi-Fi, Robot Wi-Fi and Remote. With H.264 only two sizes are offered (640x360 and 1280x720): the robot's video software crashes at the other sizes with H.264.
+- **Paths are not maps.** The robot has no laser scanner. A path is recorded from its wheel and motion sensors, so a replay is close but not exact, and the error grows on long paths. Short, simple routes work best, and the robot avoids obstacles on its own while replaying.
 - **Robot settings** (Wi-Fi and SSH password) are only available while connected to the robot.
 - **Log** shows what the app is doing; attach it when you report a problem.
+
+### Recording and replaying a path
+
+1. Tap the **Path** button and choose **Record new path**, then drive the route with the joysticks. The mini map shows where you have been.
+2. When you reach the end, open **Path** again and choose **Save path** (give it a name). Or choose **Return to start and save**: the robot drives the way back by itself and the whole out-and-back route is saved, so replaying it ends where it started.
+3. Later, open **Path**, pick a saved path and tap **Play**. Tap the dock button at any time to stop it.
+
+Good to know: the robot stores paths itself. For the best result start a replay from (or near) the place where the recording began. Saving a path ends the recording, so the robot cannot drive back to the start after it is saved (use "Return to start and save" for that).
+
+### Background running
+
+The connection is kept open when you switch to another app or the screen turns off, so a path run or docking is not interrupted. A notification shows the state and takes you back to the controls when tapped; its **Stop** button stops the robot's current action. The camera, microphone, speaker and follow mode pause in the background and resume when you return. If you close the app while the robot is idle it disconnects at once; if it is following a path or going to its charging station, the notification says so and the connection closes by itself when the robot is done.
 
 ## Remote access from outside your home (optional)
 
@@ -210,7 +233,9 @@ What to know:
 - Write the new password down. The app cannot reset it if you forget it. Before the change starts, the app shows the new password in clear text and asks you to confirm that you wrote it down.
 - The app keeps the last password it set (stored encrypted on your phone) and shows it in the same card, so you can look it up later.
 - If a change stops halfway and the result is unclear, the card shows both the old and the new password, because the robot may accept either. The steps that were tried are written to the Log screen.
-- If your robot does not allow the change, the app tells you and changes nothing. In that case prefer a VPN over port forwarding.
+- The app first writes the new password directly. Some robot firmware does not allow that, so it then tries again with **administrator rights (sudo)**, using the current password. Only the `linaro` account is changed, nothing else.
+- If sudo does not work on your robot, the app adds **one line** (`chmod 4755 /usr/bin/sudo`) to the robot's startup file `/etc/rc.local`, in front of its final `exit`. Before that it makes a backup in `/tmp`, and it checks that the only difference from the old file is that line (any other difference puts the old file back). Then it asks you to **turn the robot off and on again** and to try the change once more; this time sudo works and the password is changed.
+- If nothing works, the app tells you and changes nothing. In that case prefer a VPN over port forwarding, and send us the log (**Menu > About & contact**, "Attach the log"): it contains the reason and a short summary of the robot (file permissions, firmware information, no passwords) so we can add support for your robot.
 
 ## Troubleshooting
 
@@ -218,6 +243,9 @@ What to know:
 - **Connected but no picture:** lower the resolution and reconnect.
 - **Robot settings are empty:** connect to the robot first.
 - **Remote: host key warning:** the robot's identity changed. Only accept if you know why (for example, you reset the robot).
+- **H.264 picture freezes or the robot's camera restarts:** use 640x360 or 1280x720 (the other sizes are not offered with H.264), or switch the video type to JPEG in the camera card.
+- **Background notification does not show:** allow notifications for the app in the phone's settings. Some phone brands also stop background apps aggressively; set the app to "unrestricted" battery use if the connection drops when the screen is off.
+- **A path run or docking does not stop:** tap the dock button (it sends both stop commands the robot needs), or use **Stop** in the notification.
 - **Remote: cannot connect:** check the DNS name, the port-forward, and that your provider gives you a public IP.
 - Always check the **Log** screen, and include it when you [open an issue](../../issues).
 
@@ -225,6 +253,7 @@ What to know:
 
 - No account, no cloud, no server of ours.
 - The app sends optional **anonymous usage events and crash reports** (Firebase Analytics and Crashlytics). The robot's address, your Wi-Fi names, host names and passwords are **never** sent. You can switch this off at any time in *About & contact*.
+- If the SSH password change is not possible on your robot, a short technical summary of the robot (file permissions, firmware information) is attached to the crash report so we can add support for it.
 - The **contact form** sends only what you type, plus basic device/app info. Attaching the app log is optional (a switch in the form; it may contain the robot's IP address and Wi-Fi names, never passwords).
 
 ## Roadmap
@@ -233,9 +262,13 @@ What to know:
 - [x] Automatic discovery, Wi-Fi setup
 - [x] Remote mode (SSH tunnel)
 - [x] Battery, docking, night vision, brightness
+- [x] SSH password change from the app (with sudo fallback)
+- [x] More efficient video (H.264, JPEG optional)
+- [x] Person / dog / cat detection and follow
+- [x] Path recording, replay, return to start and mini map
+- [x] Background running with notification
 - [ ] Google Play release
 - [ ] iOS app (coming soon...)
-- [x] SSH password change from the app
-- [ ] Map / patrol features
-- [ ] More efficient video (H.264)
-
+- [ ] Obstacle stop while driving manually (idea)
+- [ ] Further map / patrol features
+- [ ] Local AI (on Android phone) integration
